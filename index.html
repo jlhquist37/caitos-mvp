@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Caito's Auto & Boat Top — Job Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a4b7c;--navy-d:#0f2d4d;--navy-l:#2460a0;--navy-xl:#1d3f66;
+  --gold:#c9a227;--gold-d:#a8851e;--gold-l:#e2b830;--gold-pale:#fdf6e3;
+  --white:#fff;--bg:#eef1f6;--bg2:#f7f9fc;--text:#1e2a38;--muted:#6b7a8d;
+  --border:#d8dfe8;--border-l:#eaecf0;
+  --red:#c0392b;--green:#1a6b3a;--orange:#b45309;
+  --card-w:224px;--r:10px;--r-sm:6px;
+  --shadow:0 2px 10px rgba(15,40,80,.09);
+  --shadow-md:0 4px 18px rgba(15,40,80,.13);
+  --shadow-lg:0 12px 40px rgba(15,40,80,.18);
+  --font-head:'Montserrat',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;-webkit-font-smoothing:antialiased}
+button{cursor:pointer;border:none;font-family:inherit;font-size:14px}
+input,select,textarea{font-family:inherit;font-size:14px}
+a{color:var(--navy)}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(160deg, var(--navy-d) 0%, var(--navy) 100%);
+  color:#fff;padding:0 24px;position:sticky;top:0;z-index:200;
+  box-shadow:0 3px 16px rgba(10,25,50,.35);
+  border-bottom:3px solid var(--gold);
+}
+.hdr{max-width:1700px;margin:0 auto;display:flex;align-items:center;gap:14px;height:66px}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0;text-decoration:none}
+.logo-mark{
+  width:42px;height:42px;
+  background:linear-gradient(145deg,var(--gold-l),var(--gold-d));
+  border-radius:10px;display:grid;place-items:center;
+  font-family:var(--font-head);font-weight:900;font-size:20px;color:var(--navy-d);
+  box-shadow:0 2px 8px rgba(201,162,39,.45);
+  letter-spacing:-1px;flex-shrink:0;
+}
+.logo-text strong{
+  font-family:var(--font-head);font-size:16px;font-weight:800;
+  display:block;line-height:1.15;letter-spacing:-.2px;color:#fff;
+}
+.logo-text span{font-size:10px;opacity:.65;letter-spacing:.6px;text-transform:uppercase;color:#c8d8ea}
+.hdr-sep{flex:1}
+.hdr-btns{display:flex;gap:8px;align-items:center}
+.btn-hdr{
+  padding:8px 16px;border-radius:8px;font-size:12px;
+  font-family:var(--font-head);font-weight:700;letter-spacing:.2px;
+  transition:all .18s;
+}
+.btn-hdr.gold{
+  background:linear-gradient(145deg,var(--gold-l),var(--gold));
+  color:var(--navy-d);box-shadow:0 2px 8px rgba(201,162,39,.35);
+}
+.btn-hdr.gold:hover{background:linear-gradient(145deg,#f0c93a,var(--gold-l));box-shadow:0 3px 12px rgba(201,162,39,.5);transform:translateY(-1px)}
+.btn-hdr.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.btn-hdr.ghost:hover{background:rgba(255,255,255,.16)}
+
+/* ── TABS ── */
+.tabs{background:var(--navy-xl);padding:0 24px}
+.tabs-inner{max-width:1700px;margin:0 auto;display:flex;gap:0}
+.tab{
+  padding:11px 20px;font-size:11px;
+  font-family:var(--font-head);font-weight:700;
+  text-transform:uppercase;letter-spacing:.6px;
+  color:rgba(255,255,255,.45);background:none;border:none;
+  cursor:pointer;border-bottom:3px solid transparent;
+  transition:all .18s;
+}
+.tab:hover{color:rgba(255,255,255,.8);background:rgba(255,255,255,.05)}
+.tab.active{color:#fff;border-bottom-color:var(--gold);background:rgba(255,255,255,.06)}
+
+/* ── STATS BAR ── */
+.stats-bar{
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 4px rgba(15,40,80,.06);
+  padding:0 24px;
+}
+.stats-inner{max-width:1700px;margin:0 auto;display:flex;height:64px;overflow-x:auto}
+.stat{display:flex;flex-direction:column;justify-content:center;padding:0 24px;border-right:1px solid var(--border-l);flex-shrink:0;gap:2px}
+.stat:first-child{padding-left:0}
+.stat-val{
+  font-family:var(--font-head);font-size:22px;font-weight:800;
+  color:var(--navy);line-height:1;letter-spacing:-.5px;
+}
+.stat-val.gold{color:var(--gold-d)}
+.stat-val.red{color:var(--red)}
+.stat-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+
+/* ── MAIN ── */
+main{max-width:1700px;margin:0 auto;padding:20px 24px 80px}
+
+/* ── KANBAN ── */
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:16px;align-items:flex-start}
+.board::-webkit-scrollbar{height:5px}
+.board::-webkit-scrollbar-track{background:transparent}
+.board::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.col{flex:0 0 var(--card-w);background:rgba(255,255,255,.5);border-radius:var(--r);min-height:120px;border:1px solid var(--border-l)}
+.col-hdr{padding:10px 13px 8px;display:flex;align-items:flex-start;justify-content:space-between;border-radius:var(--r) var(--r) 0 0;border-bottom:1px solid rgba(0,0,0,.07)}
+.col-name{font-family:var(--font-head);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+.col-cnt{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(0,0,0,.1);font-family:var(--font-head)}
+.col-val{font-size:10px;font-weight:700;color:rgba(0,0,0,.38);margin-top:3px}
+.col-body{padding:8px;display:flex;flex-direction:column;gap:6px;min-height:60px}
+.col-body.over{background:rgba(201,162,39,.12);border-radius:0 0 var(--r) var(--r);outline:2px dashed var(--gold);outline-offset:-4px}
+
+/* Pipeline column palette — all derived from navy/gold palette */
+.c-new   .col-hdr{background:linear-gradient(135deg,#e8f0fb,#dce8f7)}.c-new   .col-name{color:#1a4b7c}
+.c-quoted .col-hdr{background:linear-gradient(135deg,#fef8e6,#fdf0c8)}.c-quoted .col-name{color:#8a6a10}
+.c-sched .col-hdr{background:linear-gradient(135deg,#e5f7ed,#d4eee0)}.c-sched .col-name{color:#1a5c38}
+.c-prog  .col-hdr{background:linear-gradient(135deg,#fff0e4,#ffe4cc)}.c-prog  .col-name{color:#8a3d10}
+.c-ready .col-hdr{background:linear-gradient(135deg,#eee6fb,#e0d4f7)}.c-ready .col-name{color:#4a1a7a}
+.c-paid  .col-hdr{background:linear-gradient(135deg,#e2f5e8,#cceedd)}.c-paid  .col-name{color:#1a5c2a}
+.c-arch  .col-hdr{background:linear-gradient(135deg,#f0f0f0,#e4e4e4)}.c-arch  .col-name{color:#666}
+
+/* Production stage palette */
+.p-intake .col-hdr{background:linear-gradient(135deg,#e8f0fb,#dce8f7)}.p-intake .col-name{color:#1a4b7c}
+.p-tear  .col-hdr{background:linear-gradient(135deg,#fff0e4,#ffe4cc)}.p-tear  .col-name{color:#8a3d10}
+.p-matl  .col-hdr{background:linear-gradient(135deg,#fef8e6,#fdf0c8)}.p-matl  .col-name{color:#8a6a10}
+.p-repair .col-hdr{background:linear-gradient(135deg,#fde8e8,#fcd4d4)}.p-repair .col-name{color:#8a1010}
+.p-sew   .col-hdr{background:linear-gradient(135deg,#eee6fb,#e0d4f7)}.p-sew   .col-name{color:#4a1a8a}
+.p-uphol .col-hdr{background:linear-gradient(135deg,#e0eefa,#cce0f6)}.p-uphol .col-name{color:#1a4b7c}
+.p-qc    .col-hdr{background:linear-gradient(135deg,#e2f5e8,#cceedd)}.p-qc    .col-name{color:#1a5c38}
+.p-done  .col-hdr{background:linear-gradient(135deg,#ebebeb,#ddd)}.p-done  .col-name{color:#444}
+
+/* ── CARDS ── */
+.card{
+  background:#fff;border-radius:var(--r);padding:11px 13px;
+  box-shadow:0 1px 5px rgba(15,40,80,.08);
+  cursor:pointer;border-left:4px solid transparent;
+  user-select:none;transition:box-shadow .18s,transform .12s;
+}
+.card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.card.dragging{opacity:.4;transform:scale(.95)}
+.card-type{font-family:var(--font-head);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+.card-name{font-size:13px;font-weight:600;line-height:1.35;margin-bottom:6px;color:var(--text)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted)}
+.card-val{font-family:var(--font-head);font-weight:800;color:var(--navy);font-size:12px}
+.badge{display:inline-block;font-family:var(--font-head);font-size:9px;font-weight:700;padding:2px 6px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px}
+.badge.warn{background:#fef3c7;color:#92400e}
+.badge.alert{background:#fee2e2;color:#991b1b}
+.badge.purple{background:#ede9fe;color:#5b21b6}
+.empty-col{text-align:center;padding:20px 8px;font-size:11px;color:#bdc5d0;line-height:1.6}
+
+/* ── MODALS ── */
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(8,20,45,.6);
+  backdrop-filter:blur(3px);
+  z-index:300;display:none;
+  padding:16px;overflow-y:auto;
+  align-items:flex-start;justify-content:center;
+}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:660px;box-shadow:var(--shadow-lg);margin:auto;animation:su .22s ease;overflow:hidden}
+.modal-xl{max-width:820px}
+@keyframes su{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.mhdr{
+  padding:20px 24px 16px;
+  background:linear-gradient(135deg,var(--navy-d),var(--navy));
+  border-bottom:3px solid var(--gold);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.mtitle{font-family:var(--font-head);font-size:15px;font-weight:800;color:#fff;letter-spacing:-.1px}
+.mclose{
+  width:30px;height:30px;border-radius:6px;
+  background:rgba(255,255,255,.12);font-size:16px;
+  color:rgba(255,255,255,.8);display:grid;place-items:center;transition:.15s;
+}
+.mclose:hover{background:rgba(255,255,255,.22);color:#fff}
+.mbody{padding:20px 24px;max-height:75vh;overflow-y:auto}
+.mfoot{padding:14px 24px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;align-items:center;background:var(--bg2)}
+.mfoot-left{margin-right:auto}
+
+/* ── FORMS ── */
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-family:var(--font-head);font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.fg input,.fg select,.fg textarea{
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  padding:9px 11px;outline:none;transition:border-color .15s,box-shadow .15s;
+  background:#fff;color:var(--text);
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:var(--navy);
+  box-shadow:0 0 0 3px rgba(26,75,124,.1);
+}
+.fg textarea{resize:vertical;min-height:68px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2.span2 > *:last-child:nth-child(odd){grid-column:1/-1}
+.full{grid-column:1/-1}
+.sec{
+  font-family:var(--font-head);font-size:11px;font-weight:800;
+  color:var(--navy);text-transform:uppercase;letter-spacing:.6px;
+  padding-bottom:7px;border-bottom:2px solid var(--gold);
+  margin:18px 0 13px;
+}
+.sec:first-child{margin-top:0}
+
+/* ── BUTTONS ── */
+.btn{
+  padding:9px 18px;border-radius:8px;font-size:13px;
+  font-family:var(--font-head);font-weight:700;letter-spacing:.1px;
+  transition:all .18s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn-navy{background:linear-gradient(145deg,var(--navy-l),var(--navy));color:#fff;box-shadow:0 2px 6px rgba(26,75,124,.3)}
+.btn-navy:hover{background:linear-gradient(145deg,#2e74bb,var(--navy-l));transform:translateY(-1px);box-shadow:0 4px 12px rgba(26,75,124,.4)}
+.btn-gold{background:linear-gradient(145deg,var(--gold-l),var(--gold));color:var(--navy-d);box-shadow:0 2px 8px rgba(201,162,39,.3)}
+.btn-gold:hover{background:linear-gradient(145deg,#f0c93a,var(--gold-l));transform:translateY(-1px);box-shadow:0 4px 14px rgba(201,162,39,.45)}
+.btn-ghost{background:#fff;color:var(--text);border:1.5px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.btn-ghost:hover{background:var(--bg);border-color:#bdc5d0}
+.btn-red{background:#fff5f5;color:var(--red);border:1.5px solid #fca5a5}
+.btn-red:hover{background:#fee2e2}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-xs{padding:3px 9px;font-size:11px;border-radius:5px}
+
+/* ── UPLOAD ── */
+.upload-zone{
+  border:2px dashed var(--border);border-radius:var(--r-sm);
+  padding:18px;text-align:center;color:var(--muted);font-size:12px;
+  cursor:pointer;transition:.18s;position:relative;background:#fafbfd;
+}
+.upload-zone:hover{border-color:var(--navy);color:var(--navy);background:#f0f5fb}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.photo-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.photo-thumb{width:64px;height:64px;object-fit:cover;border-radius:7px;border:2px solid var(--border);box-shadow:var(--shadow)}
+
+/* ── QUOTE ── */
+.qline{display:grid;grid-template-columns:1fr 60px 90px 28px;gap:6px;align-items:center;margin-bottom:6px}
+.qline input{padding:7px 9px}
+.add-line{background:none;border:2px dashed var(--border);border-radius:var(--r-sm);padding:8px;font-size:12px;color:var(--muted);width:100%;margin-top:4px;transition:.15s;font-family:var(--font-head);font-weight:600;letter-spacing:.2px}
+.add-line:hover{border-color:var(--navy);color:var(--navy)}
+.q-total{
+  background:linear-gradient(135deg,var(--navy-d),var(--navy));
+  color:#fff;border-radius:10px;padding:14px 18px;
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:12px;box-shadow:0 4px 14px rgba(26,75,124,.25);
+}
+.q-total-lbl{font-size:12px;opacity:.7;font-family:var(--font-head);letter-spacing:.3px}
+.q-total-val{font-family:var(--font-head);font-size:26px;font-weight:900;color:var(--gold-l);letter-spacing:-1px}
+.rm-line{background:none;color:#ccc;font-size:15px;padding:0 3px;line-height:1;transition:.15s}
+.rm-line:hover{color:#e55}
+
+/* ── ESTIMATE ENGINE ── */
+.est-range{
+  background:linear-gradient(135deg,#f0f6ff,#e8f0fb);
+  border:1.5px solid #b8d0ee;border-radius:8px;
+  padding:12px 16px;margin-bottom:14px;font-size:13px;
+  box-shadow:0 1px 4px rgba(26,75,124,.08);
+}
+.est-range strong{color:var(--navy);font-family:var(--font-head)}
+
+/* ── DETAIL ── */
+.drow{display:flex;gap:10px;margin-bottom:9px;align-items:baseline}
+.dlbl{font-family:var(--font-head);font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;min-width:110px;flex-shrink:0;padding-top:1px}
+.dval{font-size:13px;color:var(--text);line-height:1.55}
+.info-box{background:var(--bg2);border:1px solid var(--border-l);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.stage-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sbtn{padding:5px 13px;border-radius:20px;font-size:11px;font-family:var(--font-head);font-weight:700;border:1.5px solid var(--border);background:#fff;color:var(--muted);transition:.15s;letter-spacing:.2px}
+.sbtn:hover{border-color:var(--navy);color:var(--navy);background:#f0f5fb}
+.sbtn.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 2px 6px rgba(26,75,124,.3)}
+.history-item{font-size:11px;color:var(--muted);padding:5px 0;border-bottom:1px solid var(--border-l);display:flex;justify-content:space-between}
+
+/* ── COST TRACKER ── */
+.cost-line{display:grid;grid-template-columns:1fr 90px 28px;gap:6px;align-items:center;margin-bottom:6px}
+.margin-chip{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-family:var(--font-head);font-weight:700;letter-spacing:.2px}
+.margin-good{background:#dcfce7;color:#166534}
+.margin-warn{background:#fef9c3;color:#854d0e}
+.margin-bad{background:#fee2e2;color:#991b1b}
+
+/* ── COMMS ── */
+.tmpl-card{
+  border:1.5px solid var(--border);border-radius:9px;
+  padding:12px 16px;margin-bottom:8px;cursor:pointer;
+  transition:all .15s;background:#fff;
+}
+.tmpl-card:hover{border-color:var(--navy);background:#f0f5fb;box-shadow:var(--shadow);transform:translateY(-1px)}
+.tmpl-title{font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.tmpl-body{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── MARGINS VIEW ── */
+.margin-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
+.m-card{
+  background:#fff;border-radius:var(--r);padding:20px;
+  box-shadow:var(--shadow);border:1px solid var(--border-l);
+  border-top:3px solid var(--navy);
+}
+.m-card-val{font-family:var(--font-head);font-size:28px;font-weight:900;color:var(--navy);line-height:1;letter-spacing:-1px}
+.m-card-val.gold{color:var(--gold-d)}
+.m-card-val.green{color:var(--green)}
+.m-card-val.red{color:var(--red)}
+.m-card-lbl{font-family:var(--font-head);font-size:10px;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.chart-bar-wrap{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:18px;border:1px solid var(--border-l)}
+.chart-title{font-family:var(--font-head);font-size:12px;font-weight:800;color:var(--navy);margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px}
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bar-lbl{font-size:11px;color:var(--muted);width:140px;flex-shrink:0;text-align:right;font-weight:600}
+.bar-track{flex:1;height:22px;background:#eef1f6;border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:10px;font-family:var(--font-head);font-size:10px;font-weight:800;color:#fff;transition:width .7s ease;letter-spacing:.3px}
+.bar-amt{font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--text);width:72px}
+.below-margin-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-l);font-size:13px}
+
+/* ── SETTINGS ── */
+.settings-section{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:18px;border:1px solid var(--border-l)}
+.settings-title{font-family:var(--font-head);font-size:12px;font-weight:800;color:var(--navy);margin-bottom:14px;padding-bottom:9px;border-bottom:2px solid var(--gold);text-transform:uppercase;letter-spacing:.5px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-l);gap:12px}
+.setting-label{font-size:13px;color:var(--text);flex:1;font-weight:500}
+.setting-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.setting-input{border:1.5px solid var(--border);border-radius:var(--r-sm);padding:7px 10px;width:110px;text-align:right;outline:none;transition:.15s}
+.setting-input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(26,75,124,.1)}
+
+/* ── PRINT ── */
+#print-area{display:none}
+@media print{
+  body>*:not(#print-area){display:none!important}
+  #print-area{display:block!important;padding:32px;font-family:'Segoe UI',sans-serif}
+  .ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;padding-bottom:20px;border-bottom:4px solid #1a4b7c}
+  .ph-logo h1{font-size:26px;color:#1a4b7c;font-weight:900;letter-spacing:-.5px}
+  .ph-logo p{font-size:11px;color:#888;margin-top:3px;letter-spacing:.3px}
+  .ph-meta{text-align:right;font-size:12px}
+  .ph-meta strong{font-size:16px;color:#1a4b7c;display:block;margin-bottom:4px;letter-spacing:1px;text-transform:uppercase}
+  .ph-gold{display:block;width:60px;height:3px;background:#c9a227;margin:6px 0 0 auto;border-radius:2px}
+  .pc{margin-bottom:20px;font-size:13px;line-height:1.7}
+  table{width:100%;border-collapse:collapse;margin-bottom:20px}
+  th{background:#1a4b7c;color:#fff;padding:9px 12px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+  td{padding:9px 12px;border-bottom:1px solid #eee;font-size:13px}
+  tr:nth-child(even) td{background:#f8f9fb}
+  .ptotal{display:flex;justify-content:flex-end}
+  .ptotal-box{background:#1a4b7c;color:#fff;padding:14px 22px;border-radius:8px;text-align:right}
+  .ptotal-box .lbl{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.4px}
+  .ptotal-box .val{font-size:28px;font-weight:900;color:#c9a227;letter-spacing:-1px}
+  .pnotes{margin-top:20px;padding:13px 16px;background:#f5f7fa;border-radius:7px;font-size:12px;color:#555;border-left:3px solid #c9a227}
+  .psig{margin-top:32px;display:flex;gap:48px}
+  .psig-line{flex:1;border-top:1.5px solid #333;padding-top:7px;font-size:11px;color:#888}
+}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:linear-gradient(135deg,var(--navy-d),var(--navy));
+  color:#fff;padding:11px 22px;border-radius:10px;
+  font-family:var(--font-head);font-size:12px;font-weight:700;letter-spacing:.2px;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1);
+  z-index:999;pointer-events:none;
+  box-shadow:0 6px 20px rgba(15,40,80,.3);
+  border-bottom:2px solid var(--gold);
+}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .grid2{grid-template-columns:1fr}
+  .full{grid-column:1}
+  .hdr-btns .btn-hdr.ghost{display:none}
+  .stat{min-width:110px;padding:0 14px}
+  main{padding:14px 14px 60px}
+  .mbody{max-height:80vh}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-mark">⚓</div>
+      <div class="logo-text">
+        <strong>Caito's Auto &amp; Boat Top</strong>
+        <span>East Providence, RI &nbsp;·&nbsp; Quality Work at Affordable Prices</span>
+      </div>
+    </div>
+    <div class="hdr-sep"></div>
+    <div class="hdr-btns">
+      <div style="position:relative" id="new-btn-wrap">
+        <button class="btn-hdr gold" onclick="toggleNewMenu()" style="display:flex;align-items:center;gap:6px">
+          + New <span style="font-size:10px;opacity:.7">▼</span>
+        </button>
+        <div id="new-menu" style="display:none;position:absolute;top:calc(100% + 6px);right:0;background:#fff;border-radius:8px;box-shadow:var(--shadow-lg);border:1px solid var(--border);min-width:160px;overflow:hidden;z-index:999">
+          <button onclick="toggleNewMenu();openIntakeModal()" style="width:100%;padding:11px 16px;text-align:left;font-size:13px;font-weight:600;color:var(--text);background:none;border:none;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;transition:.15s" onmouseover="this.style.background='#f5f8ff'" onmouseout="this.style.background='none'">
+            📋 New Job
+          </button>
+          <button onclick="toggleNewMenu();openQuoteModal()" style="width:100%;padding:11px 16px;text-align:left;font-size:13px;font-weight:600;color:var(--text);background:none;border:none;display:flex;align-items:center;gap:8px;transition:.15s" onmouseover="this.style.background='#f5f8ff'" onmouseout="this.style.background='none'">
+            💰 Standalone Quote
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" onclick="switchTab('pipeline',this)">① Pipeline</button>
+    <button class="tab" onclick="switchTab('quotes',this)">② Quotes &amp; Intake</button>
+    <button class="tab" onclick="switchTab('production',this)">③ Production</button>
+    <button class="tab" onclick="switchTab('margins',this)">④ Margins</button>
+    <button class="tab" onclick="switchTab('comms',this)">⑤ Communications</button>
+    <button class="tab" onclick="switchTab('settings',this)">Settings</button>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-val" id="s-month">0</div><div class="stat-lbl">Jobs This Month</div></div>
+    <div class="stat"><div class="stat-val gold" id="s-pipe">$0</div><div class="stat-lbl">Pipeline Value</div></div>
+    <div class="stat"><div class="stat-val red" id="s-quote">0</div><div class="stat-lbl">Awaiting Quote</div></div>
+    <div class="stat"><div class="stat-val gold" id="s-rev">$0</div><div class="stat-lbl">Completed Revenue</div></div>
+    <div class="stat"><div class="stat-val" id="s-followup">0</div><div class="stat-lbl">Follow-ups Due</div></div>
+  </div>
+</div>
+
+<main id="main-content"></main>
+
+<!-- ── INTAKE MODAL ── -->
+<div class="overlay" id="m-intake">
+  <div class="modal modal-xl">
+    <div class="mhdr"><div class="mtitle">New Job Intake</div><button class="mclose" onclick="cm('m-intake')">✕</button></div>
+    <div class="mbody">
+      <div class="sec">Customer Info</div>
+      <div class="grid2">
+        <div class="fg"><label>Customer Name *</label><input id="i-name" placeholder="John Smith"></div>
+        <div class="fg"><label>Phone</label><input id="i-phone" type="tel" placeholder="(401) 555-0000"></div>
+        <div class="fg"><label>Email</label><input id="i-email" type="email" placeholder="john@email.com"></div>
+        <div class="fg"><label>Preferred Contact</label>
+          <select id="i-contact"><option>Phone Call</option><option>Text</option><option>Email</option></select>
+        </div>
+        <div class="fg full"><label>How did they hear about Caito's?</label>
+          <select id="i-source"><option value="">— Select —</option><option>Google Search</option><option>Referral</option><option>Repeat Customer</option><option>Drive By</option><option>Social Media</option><option>Other</option></select>
+        </div>
+      </div>
+      <div class="sec">Job Details</div>
+      <div class="grid2">
+        <div class="fg"><label>Job Type *</label>
+          <select id="i-type" onchange="updateEstimate()">
+            <option value="">— Select —</option>
+            <option>Boat Seats</option><option>Boat Top</option><option>Boat Cover</option>
+            <option>Auto Headliner</option><option>Convertible Top</option>
+            <option>Motorcycle Seat</option><option>Furniture</option><option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Material</label>
+          <select id="i-material" onchange="updateEstimate()">
+            <option value="standard">Standard Vinyl (0%)</option>
+            <option value="marine">Marine-Grade Vinyl (+20%)</option>
+            <option value="leather">Leather (+60%)</option>
+            <option value="custom">Custom/Specialty (+40%)</option>
+          </select>
+        </div>
+        <div class="fg"><label>Urgency</label>
+          <select id="i-urgency" onchange="updateEstimate()">
+            <option value="standard">Standard</option>
+            <option value="rush">Rush (+25%)</option>
+          </select>
+        </div>
+        <div class="fg"><label>Vehicle / Boat Info</label><input id="i-vehicle" placeholder="e.g. 2019 24ft Grady White"></div>
+        <div class="fg full"><label>Description of Work</label><textarea id="i-desc" placeholder="What needs to be done?"></textarea></div>
+        <div class="fg full">
+          <label>Photos</label>
+          <div class="upload-zone" id="upload-zone">
+            <input type="file" accept="image/*" multiple onchange="handlePhotos(event)">
+            📷 Tap to attach photos
+          </div>
+          <div class="photo-strip" id="photo-strip"></div>
+          <div id="analyze-btn-wrap" style="display:none;margin-top:8px">
+            <button class="btn btn-navy btn-sm" onclick="analyzePhotos()" id="analyze-btn">🔍 Estimate Materials from Photo</button>
+          </div>
+          <div id="analyze-result" style="display:none;margin-top:10px;background:#f0f5fb;border:1.5px solid #c0d4ee;border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.7;white-space:pre-wrap"></div>
+        </div>
+      </div>
+      <div id="est-display"></div>
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="cm('m-intake')">Cancel</button>
+      <button class="btn btn-navy" onclick="submitIntake(false)">Save to Pipeline</button>
+      <button class="btn btn-gold" onclick="submitIntake(true)">Save &amp; Build Quote →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── QUOTE MODAL ── -->
+<div class="overlay" id="m-quote">
+  <div class="modal modal-xl">
+    <div class="mhdr"><div class="mtitle">Quote Builder</div><button class="mclose" onclick="cm('m-quote')">✕</button></div>
+    <div class="mbody">
+      <div class="grid2">
+        <div class="fg"><label>Customer Name</label><input id="q-name" placeholder="Customer name"></div>
+        <div class="fg"><label>Job Type</label>
+          <select id="q-type">
+            <option value="">— Select —</option>
+            <option>Boat Seats</option><option>Boat Top</option><option>Boat Cover</option>
+            <option>Auto Headliner</option><option>Convertible Top</option>
+            <option>Motorcycle Seat</option><option>Furniture</option><option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Vehicle / Boat</label><input id="q-vehicle" placeholder="e.g. 24ft Grady White"></div>
+        <div class="fg"><label>Quote Date</label><input id="q-date" type="date"></div>
+      </div>
+      <div class="sec">Line Items</div>
+      <div style="display:grid;grid-template-columns:1fr 60px 90px 28px;gap:6px;margin-bottom:6px">
+        <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">Description</span>
+        <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">Qty</span>
+        <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">Unit $</span>
+        <span></span>
+      </div>
+      <div id="q-lines"></div>
+      <button class="add-line" onclick="addLine()">+ Add Line Item</button>
+      <div class="q-total"><span class="q-total-lbl">Estimated Total</span><span class="q-total-val" id="q-total-display">$0.00</span></div>
+      <div class="fg" style="margin-top:12px"><label>Notes / Terms</label><textarea id="q-notes" rows="3"></textarea></div>
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="cm('m-quote')">Cancel</button>
+      <button class="btn btn-ghost" onclick="printQuote()">🖨 Print</button>
+      <button class="btn btn-gold" onclick="saveQuote()">Save Quote →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── JOB DETAIL MODAL ── -->
+<div class="overlay" id="m-detail">
+  <div class="modal modal-xl">
+    <div class="mhdr">
+      <div class="mtitle" id="d-title">Job Details</div>
+      <button class="mclose" onclick="cm('m-detail')">✕</button>
+    </div>
+    <div class="mbody" id="d-body"></div>
+    <div class="mfoot">
+      <div class="mfoot-left"><button class="btn btn-red btn-sm" id="d-delete">Delete</button></div>
+      <button class="btn btn-ghost" onclick="cm('m-detail')">Close</button>
+      <button class="btn btn-ghost" onclick="openCommsModal()">💬 Message</button>
+      <button class="btn btn-gold" onclick="quoteFromDetail()">📋 Quote</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── COMMS MODAL ── -->
+<div class="overlay" id="m-comms">
+  <div class="modal">
+    <div class="mhdr"><div class="mtitle" id="c-title">Customer Messages</div><button class="mclose" onclick="cm('m-comms')">✕</button></div>
+    <div class="mbody" id="c-body"></div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="cm('m-comms')">Close</button></div>
+  </div>
+</div>
+
+<!-- ── PRINT AREA ── -->
+<div id="print-area"></div>
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════════════════════════
+const PIPE_STAGES = ['New Inquiry','Quoted','Scheduled','In Progress','Ready for Pickup','Paid','Archived'];
+const PIPE_CSS    = ['c-new','c-quoted','c-sched','c-prog','c-ready','c-paid','c-arch'];
+const PROD_STAGES = ['Intake','Tear Down','Materials','Repair/Prep','Sewing','Upholstery','Final QC','Complete'];
+const PROD_CSS    = ['p-intake','p-tear','p-matl','p-repair','p-sew','p-uphol','p-qc','p-done'];
+
+const TYPE_COLOR = {
+  'Boat Seats':'#1a4b7c','Boat Top':'#2460a0','Boat Cover':'#0d3560',
+  'Auto Headliner':'#8a3d10','Convertible Top':'#b45309',
+  'Motorcycle Seat':'#4b5563','Furniture':'#1a6b3a','Other':'#666'
+};
+
+const PRICING = {
+  'Boat Seats':     {lo:150,hi:350,unit:'per cushion'},
+  'Boat Top':       {lo:400,hi:900,unit:'per top'},
+  'Boat Cover':     {lo:300,hi:700,unit:'per cover'},
+  'Auto Headliner': {lo:250,hi:500,unit:'per vehicle'},
+  'Convertible Top':{lo:800,hi:1800,unit:'per vehicle'},
+  'Motorcycle Seat':{lo:150,hi:350,unit:'per seat'},
+  'Furniture':      {lo:200,hi:600,unit:'per piece'},
+  'Other':          {lo:150,hi:500,unit:'estimate'},
+};
+const MAT_UP  = {standard:0,marine:.2,leather:.6,custom:.4};
+const TASK_TEMPLATES = {
+  'Boat Seats':['Measure existing cushions','Order vinyl/material','Cut patterns','Sew covers','Install & inspect','Final QC'],
+  'Boat Top':['Remove old top','Inspect frame/bows','Order canvas/material','Cut & sew top','Install & tension','Snap/zipper check','Final QC'],
+  'Boat Cover':['Measure boat dimensions','Order cover material','Cut & sew cover','Add tie-downs/straps','Test fit','Final QC'],
+  'Auto Headliner':['Remove headliner panel','Strip old material','Prep board','Apply new material','Reinstall panel','Final QC'],
+  'Convertible Top':['Remove old top','Inspect frame','Order material','Cut & sew new top','Install & adjust','Weatherstripping check','Final QC'],
+  'Motorcycle Seat':['Remove seat','Strip old cover','Assess foam','Recover & sew','Reinstall','Final QC'],
+  'Furniture':['Photograph existing','Strip upholstery','Assess frame/springs','Order material','Recover','Final QC'],
+};
+
+function dflt(settings) {
+  return {
+    labor_rate: 65, overhead_pct: 15, target_margin: 30,
+    business_name: "Caito's Auto & Boat Top LLC",
+    business_loc: 'East Providence, RI',
+    business_phone: '',
+    quote_terms: "50% deposit required to schedule. Balance due upon completion.\nEstimated turnaround: 1–2 weeks depending on materials.",
+    ...settings
+  };
+}
+
+function loadJ()  { try{return JSON.parse(localStorage.getItem('caitos_jobs')||'[]')}catch{return[]} }
+function loadS()  { try{return dflt(JSON.parse(localStorage.getItem('caitos_cfg')||'{}'))}catch{return dflt({})} }
+function saveJ(j) { localStorage.setItem('caitos_jobs',JSON.stringify(j)) }
+function saveS(s) { localStorage.setItem('caitos_cfg',JSON.stringify(s)) }
+
+let jobs = loadJ();
+let cfg  = loadS();
+let activeId = null;
+let currentTab = 'pipeline';
+let dragId = null;
+let quoteLines = [];
+let quoteJobRef = null;
+let intakePhotos = [];
+
+// ── DEMO DATA ─────────────────────────────────────────────────────────────────
+if (!jobs.length) {
+  const ago = n => { const d=new Date(); d.setDate(d.getDate()-n); return d.toISOString().split('T')[0]; };
+  jobs = [
+    {id:uid(),name:'Johnson',phone:'(401) 555-0192',email:'rjohnson@email.com',contact:'Phone Call',source:'Referral',
+     type:'Boat Seats',vehicle:'2018 24ft Grady White',desc:'Full set recover in marine vinyl — 8 seat cushions',
+     material:'marine',urgency:'standard',photos:[],stage:'In Progress',prod_stage:'Sewing',
+     value:1850,cost_items:[{d:'Marine vinyl',c:320},{d:'Thread/hardware',c:40}],labor_hrs:12,
+     tasks:mkTasks('Boat Seats',3),stage_history:[
+       {stage:'New Inquiry',date:ago(12)},{stage:'Quoted',date:ago(10)},{stage:'Scheduled',date:ago(8)},{stage:'In Progress',date:ago(5)}
+     ],comms:[{date:ago(10),method:'Phone',type:'Quote Sent',note:'Left voicemail'}],
+     notes:'Doug: customer wants exact color match to existing — bring sample',created:ago(12),follow_up:null,deposit:925,paid:0},
+    {id:uid(),name:'Martinez',phone:'(401) 555-0344',email:'cmartinez@email.com',contact:'Text',source:'Google Search',
+     type:'Convertible Top',vehicle:'2016 BMW 4-Series',desc:'Replace convertible top — factory black',
+     material:'custom',urgency:'standard',photos:[],stage:'Quoted',prod_stage:'Intake',
+     value:1200,cost_items:[{d:'Convertible top material',c:380}],labor_hrs:10,
+     tasks:mkTasks('Convertible Top',0),stage_history:[
+       {stage:'New Inquiry',date:ago(10)},{stage:'Quoted',date:ago(8)}
+     ],comms:[{date:ago(8),method:'Text',type:'Quote Sent',note:'Sent quote via text'}],
+     notes:'',created:ago(10),follow_up:ago(-2),deposit:0,paid:0},
+    {id:uid(),name:'Harbor Marina',phone:'(401) 555-0081',email:'info@harbormarina.com',contact:'Email',source:'Repeat Customer',
+     type:'Boat Cover',vehicle:'21ft, 24ft, 28ft vessels',desc:'3 custom boat covers for winter storage',
+     material:'marine',urgency:'standard',photos:[],stage:'Scheduled',prod_stage:'Intake',
+     value:2400,cost_items:[{d:'Cover material (3x)',c:480},{d:'Straps/hardware',c:85}],labor_hrs:18,
+     tasks:mkTasks('Boat Cover',0),stage_history:[
+       {stage:'New Inquiry',date:ago(5)},{stage:'Quoted',date:ago(4)},{stage:'Scheduled',date:ago(2)}
+     ],comms:[{date:ago(4),method:'Email',type:'Quote Sent',note:'Sent detailed quote'},{date:ago(2),method:'Phone',type:'Job Scheduled',note:'Confirmed for next week'}],
+     notes:'Large account — priority customer. 3 boats total.',created:ago(5),follow_up:null,deposit:1200,paid:0},
+    {id:uid(),name:'Thompson',phone:'(401) 555-0567',email:'',contact:'Text',source:'Drive By',
+     type:'Motorcycle Seat',vehicle:'2020 Harley-Davidson Road King',desc:'Driver and passenger seat recover',
+     material:'leather',urgency:'standard',photos:[],stage:'New Inquiry',prod_stage:'Intake',
+     value:320,cost_items:[],labor_hrs:0,
+     tasks:mkTasks('Motorcycle Seat',0),stage_history:[
+       {stage:'New Inquiry',date:ago(1)}
+     ],comms:[],notes:'',created:ago(1),follow_up:ago(4),deposit:0,paid:0},
+    {id:uid(),name:'Davis',phone:'(401) 555-0223',email:'tdavis@davisrestaurant.com',contact:'Email',source:'Referral',
+     type:'Furniture',vehicle:'N/A',desc:'Restaurant booth reupholster — 6 booths, commercial grade vinyl',
+     material:'standard',urgency:'standard',photos:[],stage:'Paid',prod_stage:'Complete',
+     value:3600,cost_items:[{d:'Commercial vinyl',c:580},{d:'Foam padding',c:140}],labor_hrs:32,
+     tasks:mkTasks('Furniture',6),stage_history:[
+       {stage:'New Inquiry',date:ago(30)},{stage:'Quoted',date:ago(28)},{stage:'Scheduled',date:ago(22)},{stage:'In Progress',date:ago(15)},{stage:'Ready for Pickup',date:ago(20)},{stage:'Paid',date:ago(18)}
+     ],comms:[{date:ago(20),method:'Text',type:'Ready for Pickup',note:'Pickup confirmed'},{date:ago(19),method:'Text',type:'Review Request',note:'Sent review link'}],
+     notes:'Great customer — happy with results. Asked about boat covers for next spring.',created:ago(30),follow_up:null,deposit:1800,paid:3600},
+  ];
+  saveJ(jobs);
+}
+
+function mkTasks(type, doneCount) {
+  const tmpl = TASK_TEMPLATES[type] || ['Assess job','Complete work','QC'];
+  return tmpl.map((t,i) => ({text:t, done: i < doneCount}));
+}
+
+function uid() { return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+// ══════════════════════════════════════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════════════════════════════════════
+function switchTab(tab, el) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderMain();
+}
+
+function renderMain() {
+  updateStats();
+  if      (currentTab === 'pipeline')   renderPipeline();
+  else if (currentTab === 'quotes')     renderQuotes();
+  else if (currentTab === 'production') renderProduction();
+  else if (currentTab === 'margins')    renderMargins();
+  else if (currentTab === 'comms')      renderCommsTab();
+  else if (currentTab === 'settings')   renderSettings();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// STATS
+// ══════════════════════════════════════════════════════════════════════════════
+function updateStats() {
+  const now = new Date();
+  const mo = now.getMonth(), yr = now.getFullYear();
+  const thisMonth = jobs.filter(j => { const d=new Date(j.created); return d.getMonth()===mo&&d.getFullYear()===yr; });
+  const active = jobs.filter(j => !['Paid','Archived'].includes(j.stage));
+  const pipeline = active.reduce((s,j)=>s+(+j.value||0),0);
+  const awaitQ = jobs.filter(j=>j.stage==='New Inquiry').length;
+  const revenue = jobs.filter(j=>['Paid'].includes(j.stage)).reduce((s,j)=>s+(+j.value||0),0);
+  const today = new Date().toISOString().split('T')[0];
+  const followups = jobs.filter(j=>j.follow_up&&j.follow_up<=today&&!['Paid','Archived'].includes(j.stage)).length;
+  document.getElementById('s-month').textContent = thisMonth.length;
+  document.getElementById('s-pipe').textContent  = '$'+pipeline.toLocaleString();
+  document.getElementById('s-quote').textContent = awaitQ;
+  document.getElementById('s-rev').textContent   = '$'+revenue.toLocaleString();
+  document.getElementById('s-followup').textContent = followups;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// PIPELINE VIEW
+// ══════════════════════════════════════════════════════════════════════════════
+function renderPipeline() {
+  const mc = document.getElementById('main-content');
+  mc.innerHTML = '<div class="board" id="board"></div>';
+  const board = document.getElementById('board');
+  PIPE_STAGES.forEach((stage,i) => {
+    const col_jobs = jobs.filter(j=>j.stage===stage);
+    const colVal = col_jobs.reduce((s,j)=>s+(+j.value||0),0);
+    const div = document.createElement('div');
+    div.className = `col ${PIPE_CSS[i]}`;
+    div.innerHTML = `
+      <div class="col-hdr">
+        <div><div class="col-name">${stage}</div>${colVal?`<div class="col-val">$${colVal.toLocaleString()}</div>`:''}</div>
+        <span class="col-cnt">${col_jobs.length}</span>
+      </div>
+      <div class="col-body" id="pb-${i}"
+        ondragover="event.preventDefault();this.classList.add('over')"
+        ondragleave="this.classList.remove('over')"
+        ondrop="dropJob(event,'${stage}')">
+        ${col_jobs.length===0?'<div class="empty-col">⚓<br>No jobs here</div>':''}
+        ${col_jobs.map(j=>pipeCard(j)).join('')}
+      </div>`;
+    board.appendChild(div);
+  });
+}
+
+function pipeCard(j) {
+  const color = TYPE_COLOR[j.type]||'#555';
+  const days = daysSince(j.stage_history?.at(-1)?.date||j.created);
+  const val = j.value ? '$'+Number(j.value).toLocaleString() : '—';
+  let badges = '';
+  if (j.stage==='Quoted'&&days>5)    badges+=`<span class="badge warn">Follow-up</span> `;
+  if (j.stage==='In Progress'&&days>14) badges+=`<span class="badge alert">Overdue</span> `;
+  if (j.stage==='Ready for Pickup'&&days>3) badges+=`<span class="badge purple">Pickup!</span> `;
+  const today = new Date().toISOString().split('T')[0];
+  if (j.follow_up&&j.follow_up<=today&&!['Paid','Archived'].includes(j.stage)) badges+=`<span class="badge warn">📞 Due</span> `;
+  return `<div class="card" id="card-${j.id}" style="border-left-color:${color}"
+    draggable="true" ondragstart="dragStart(event,'${j.id}')" ondragend="dragEnd(this)"
+    onclick="openDetail('${j.id}')">
+    <div class="card-type" style="color:${color}">${j.type||'Job'}</div>
+    <div class="card-name">${esc(j.name)}</div>
+    ${badges?`<div style="margin-bottom:4px">${badges}</div>`:''}
+    <div class="card-foot">
+      <span class="card-val">${val}</span>
+      <span>${days===0?'Today':days+'d'}</span>
+    </div>
+  </div>`;
+}
+
+function dragStart(e,id) { dragId=id; e.currentTarget.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; }
+function dragEnd(el) { el.classList.remove('dragging'); }
+function dropJob(e, stage) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('over');
+  if (!dragId) return;
+  const j = jobs.find(x=>x.id===dragId);
+  if (j && j.stage!==stage) {
+    j.stage = stage;
+    j.stage_history = j.stage_history||[];
+    j.stage_history.push({stage,date:new Date().toISOString().split('T')[0]});
+    saveJ(jobs); renderMain(); toast(`Moved to ${stage}`);
+  }
+  dragId=null;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// PRODUCTION VIEW
+// ══════════════════════════════════════════════════════════════════════════════
+function renderProduction() {
+  const active = jobs.filter(j=>!['Paid','Archived'].includes(j.stage));
+  const materials = [];
+  active.forEach(j=>(j.cost_items||[]).forEach(c=>{ if(!c.received) materials.push({job:j.name,item:c.d}); }));
+
+  let mat_html = '';
+  if (materials.length) {
+    mat_html = `<div style="background:#fff;border-radius:var(--r);padding:14px 18px;box-shadow:var(--shadow);margin-bottom:16px">
+      <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px">Materials Needed</div>
+      ${materials.slice(0,6).map(m=>`<div style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--border)">
+        <span style="color:var(--muted)">${esc(m.job)}:</span> ${esc(m.item)}</div>`).join('')}
+    </div>`;
+  }
+
+  const mc = document.getElementById('main-content');
+  mc.innerHTML = mat_html + '<div class="board" id="prod-board"></div>';
+  const board = document.getElementById('prod-board');
+
+  PROD_STAGES.forEach((stage,i) => {
+    const col_jobs = active.filter(j=>j.prod_stage===stage);
+    const div = document.createElement('div');
+    div.className = `col ${PROD_CSS[i]}`;
+    div.innerHTML = `
+      <div class="col-hdr">
+        <div class="col-name">${stage}</div>
+        <span class="col-cnt">${col_jobs.length}</span>
+      </div>
+      <div class="col-body" id="pd-${i}"
+        ondragover="event.preventDefault();this.classList.add('over')"
+        ondragleave="this.classList.remove('over')"
+        ondrop="dropProd(event,'${stage}')">
+        ${col_jobs.length===0?'<div class="empty-col">—</div>':''}
+        ${col_jobs.map(j=>prodCard(j)).join('')}
+      </div>`;
+    board.appendChild(div);
+  });
+}
+
+function prodCard(j) {
+  const color = TYPE_COLOR[j.type]||'#555';
+  const done = (j.tasks||[]).filter(t=>t.done).length;
+  const total = (j.tasks||[]).length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  return `<div class="card" style="border-left-color:${color}"
+    draggable="true" ondragstart="dragStartProd(event,'${j.id}')" ondragend="dragEnd(this)"
+    onclick="openDetail('${j.id}')">
+    <div class="card-type" style="color:${color}">${j.type||'Job'}</div>
+    <div class="card-name">${esc(j.name)}</div>
+    ${total?`<div style="margin-top:5px">
+      <div style="background:#eee;border-radius:3px;height:4px;overflow:hidden">
+        <div style="width:${pct}%;background:${color};height:100%;border-radius:3px"></div>
+      </div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">${done}/${total} tasks</div>
+    </div>`:''}
+  </div>`;
+}
+
+function dragStartProd(e,id) { dragId=id; e.currentTarget.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; }
+function dropProd(e,stage) {
+  e.preventDefault(); e.currentTarget.classList.remove('over');
+  if (!dragId) return;
+  const j=jobs.find(x=>x.id===dragId);
+  if (j) { j.prod_stage=stage; saveJ(jobs); renderMain(); toast(`Production: ${stage}`); }
+  dragId=null;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// QUOTES & INTAKE VIEW
+// ══════════════════════════════════════════════════════════════════════════════
+function renderQuotes() {
+  const today = new Date().toISOString().split('T')[0];
+  const quoted   = jobs.filter(j => j.stage === 'Quoted');
+  const newInq   = jobs.filter(j => j.stage === 'New Inquiry');
+  const followup = jobs.filter(j => j.follow_up && j.follow_up <= today && !['Paid','Archived'].includes(j.stage));
+
+  const quoteRow = j => {
+    const days = daysSince(j.stage_history?.find(h=>h.stage==='Quoted')?.date || j.created);
+    const overdue = days > 5;
+    return `<tr style="cursor:pointer" onclick="openDetail('${j.id}')">
+      <td><strong>${esc(j.name)}</strong></td>
+      <td>${esc(j.type||'—')}</td>
+      <td>${j.value ? '$'+Number(j.value).toLocaleString() : '—'}</td>
+      <td><span class="${overdue?'badge alert':'badge warn'}">${days}d ago</span></td>
+      <td>
+        <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openDetail('${j.id}')">View</button>
+        <button class="btn btn-gold btn-xs" style="margin-left:4px" onclick="event.stopPropagation();quoteJobRef=jobs.find(x=>x.id==='${j.id}');openQuoteModal(quoteJobRef)">Re-quote</button>
+      </td>
+    </tr>`;
+  };
+
+  const inqRow = j => `<tr style="cursor:pointer" onclick="openDetail('${j.id}')">
+    <td><strong>${esc(j.name)}</strong></td>
+    <td>${esc(j.type||'—')}</td>
+    <td>${esc(j.vehicle||'—')}</td>
+    <td>${esc(j.created)}</td>
+    <td>
+      <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openDetail('${j.id}')">View</button>
+      <button class="btn btn-gold btn-xs" style="margin-left:4px" onclick="event.stopPropagation();openQuoteModal(jobs.find(x=>x.id==='${j.id}'))">Build Quote</button>
+    </td>
+  </tr>`;
+
+  const tableStyle = 'width:100%;border-collapse:collapse;font-size:13px';
+  const thStyle = 'text-align:left;padding:8px 12px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--border)';
+  const tdStyle = 'padding:9px 12px;border-bottom:1px solid var(--border)';
+
+  document.getElementById('main-content').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:22px">
+      <div class="m-card"><div class="m-card-val">${newInq.length}</div><div class="m-card-lbl">New Inquiries</div></div>
+      <div class="m-card"><div class="m-card-val gold">${quoted.length}</div><div class="m-card-lbl">Open Quotes</div></div>
+      <div class="m-card"><div class="m-card-val red">${followup.length}</div><div class="m-card-lbl">Follow-ups Due</div></div>
+    </div>
+
+    ${followup.length ? `
+    <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:var(--r);padding:14px 18px;margin-bottom:18px">
+      <div style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:10px">📞 Follow-ups Due (${followup.length})</div>
+      ${followup.map(j=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #fde68a;font-size:13px">
+        <span><strong>${esc(j.name)}</strong> — ${esc(j.type||'Job')} <span style="color:var(--muted);font-size:11px">(${j.stage})</span></span>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-xs" onclick="openDetail('${j.id}')">View</button>
+          <button class="btn btn-xs" style="background:var(--navy);color:#fff;border-radius:5px;padding:3px 8px;font-size:11px" onclick="activeId='${j.id}';openCommsModal()">Message</button>
+        </div>
+      </div>`).join('')}
+    </div>` : ''}
+
+    <div style="background:#fff;border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:18px">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:13px;font-weight:700;color:var(--navy)">New Inquiries — Awaiting Quote</div>
+        <button class="btn btn-gold btn-sm" onclick="openIntakeModal()">+ New Intake</button>
+      </div>
+      ${newInq.length ? `<table style="${tableStyle}">
+        <thead><tr>
+          <th style="${thStyle}">Customer</th><th style="${thStyle}">Job Type</th>
+          <th style="${thStyle}">Vehicle/Boat</th><th style="${thStyle}">Date</th><th style="${thStyle}">Actions</th>
+        </tr></thead>
+        <tbody>${newInq.map(j=>`<tr style="cursor:pointer" onclick="openDetail('${j.id}')">
+          <td style="${tdStyle}"><strong>${esc(j.name)}</strong></td>
+          <td style="${tdStyle}">${esc(j.type||'—')}</td>
+          <td style="${tdStyle}">${esc(j.vehicle||'—')}</td>
+          <td style="${tdStyle}">${esc(j.created)}</td>
+          <td style="${tdStyle}">
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openDetail('${j.id}')">View</button>
+            <button class="btn btn-gold btn-xs" style="margin-left:4px" onclick="event.stopPropagation();openQuoteModal(jobs.find(x=>x.id==='${j.id}'))">Build Quote</button>
+          </td>
+        </tr>`).join('')}</tbody>
+      </table>` : `<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">No new inquiries waiting.</div>`}
+    </div>
+
+    <div style="background:#fff;border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:18px">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:13px;font-weight:700;color:var(--navy)">Open Quotes — Awaiting Customer Decision</div>
+        <button class="btn btn-ghost btn-sm" onclick="openQuoteModal()">+ Standalone Quote</button>
+      </div>
+      ${quoted.length ? `<table style="${tableStyle}">
+        <thead><tr>
+          <th style="${thStyle}">Customer</th><th style="${thStyle}">Job Type</th>
+          <th style="${thStyle}">Value</th><th style="${thStyle}">Sent</th><th style="${thStyle}">Actions</th>
+        </tr></thead>
+        <tbody>${quoted.map(j => {
+          const days = daysSince(j.stage_history?.find(h=>h.stage==='Quoted')?.date || j.created);
+          const overdue = days > 5;
+          return `<tr style="cursor:pointer" onclick="openDetail('${j.id}')">
+            <td style="${tdStyle}"><strong>${esc(j.name)}</strong></td>
+            <td style="${tdStyle}">${esc(j.type||'—')}</td>
+            <td style="${tdStyle};font-weight:700;color:var(--navy)">${j.value?'$'+Number(j.value).toLocaleString():'—'}</td>
+            <td style="${tdStyle}"><span class="badge ${overdue?'alert':'warn'}">${days}d ago</span></td>
+            <td style="${tdStyle}">
+              <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openDetail('${j.id}')">View</button>
+              <button class="btn btn-xs" style="margin-left:4px;background:var(--navy);color:#fff;border-radius:5px;padding:3px 8px;font-size:11px" onclick="event.stopPropagation();activeId='${j.id}';openCommsModal()">Follow Up</button>
+            </td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table>` : `<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">No open quotes.</div>`}
+    </div>`;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// COMMUNICATIONS TAB VIEW
+// ══════════════════════════════════════════════════════════════════════════════
+function renderCommsTab() {
+  const today = new Date().toISOString().split('T')[0];
+  const allComms = [];
+  jobs.forEach(j => (j.comms||[]).forEach(c => allComms.push({...c, jobName: j.name, jobType: j.type, jobId: j.id})));
+  allComms.sort((a,b) => b.date.localeCompare(a.date));
+
+  const followup = jobs.filter(j => j.follow_up && j.follow_up <= today && !['Paid','Archived'].includes(j.stage));
+  const recent   = allComms.slice(0, 20);
+
+  document.getElementById('main-content').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:18px;align-items:start">
+
+      <div>
+        <div style="background:#fff;border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:18px">
+          <div style="padding:14px 18px;border-bottom:1px solid var(--border)">
+            <div style="font-size:13px;font-weight:700;color:var(--navy)">Message Templates</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Select a job first, then tap to copy</div>
+          </div>
+          <div style="padding:12px">
+            ${TEMPLATES.map(t => `<div class="tmpl-card" onclick="pickJobForTemplate('${t.key}')">
+              <div class="tmpl-title">${t.title}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        ${followup.length ? `
+        <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:var(--r);padding:14px 18px;margin-bottom:18px">
+          <div style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:10px">📞 Follow-ups Due Today (${followup.length})</div>
+          ${followup.map(j=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #fde68a;font-size:13px">
+            <div><strong>${esc(j.name)}</strong> — ${esc(j.type||'Job')} <span style="color:var(--muted);font-size:11px">${j.stage}</span></div>
+            <button class="btn btn-xs" style="background:var(--navy);color:#fff;border-radius:5px;padding:4px 10px;font-size:11px"
+              onclick="activeId='${j.id}';openCommsModal()">Open Templates</button>
+          </div>`).join('')}
+        </div>` : `<div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:var(--r);padding:12px 16px;margin-bottom:18px;font-size:13px;color:var(--green)">✓ No follow-ups due today</div>`}
+
+        <div style="background:#fff;border-radius:var(--r);box-shadow:var(--shadow)">
+          <div style="padding:14px 18px;border-bottom:1px solid var(--border)">
+            <div style="font-size:13px;font-weight:700;color:var(--navy)">Recent Communication Log</div>
+          </div>
+          <div style="padding:0 18px">
+            ${recent.length ? recent.map(c=>`
+              <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);align-items:baseline">
+                <span style="font-size:11px;color:var(--muted);width:82px;flex-shrink:0">${c.date}</span>
+                <span style="font-size:11px;color:var(--muted);width:55px;flex-shrink:0">${c.method||''}</span>
+                <span style="flex:1;font-size:13px"><strong style="cursor:pointer;color:var(--navy)" onclick="openDetail('${c.jobId}')">${esc(c.jobName)}</strong>
+                  — ${esc(c.type)}</span>
+              </div>`).join('') : `<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">No messages logged yet.</div>`}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function pickJobForTemplate(templateKey) {
+  const active = jobs.filter(j => !['Paid','Archived'].includes(j.stage));
+  if (!active.length) { toast('No active jobs found'); return; }
+  const name = prompt('Which job? Enter customer name:\n' + active.map(j=>`• ${j.name} (${j.stage})`).join('\n'));
+  if (!name) return;
+  const j = active.find(x => x.name.toLowerCase().includes(name.toLowerCase()));
+  if (!j) { toast('Job not found'); return; }
+  const tmpl = TEMPLATES.find(t => t.key === templateKey);
+  if (!tmpl) return;
+  const text = tmpl.body(j);
+  navigator.clipboard?.writeText(text).then(()=>toast('Copied! ✓')).catch(()=>{ prompt('Copy this:', text); });
+  j.comms = j.comms||[];
+  j.comms.push({date:new Date().toISOString().split('T')[0],method:'Text/Email',type:templateKey,note:'Template sent'});
+  if (templateKey==='Quote Sent') j.follow_up = daysFromNow(5);
+  saveJ(jobs); renderMain();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// MARGINS VIEW
+// ══════════════════════════════════════════════════════════════════════════════
+function renderMargins() {
+  const fin = jobs.filter(j=>j.value);
+  const totalRev = fin.reduce((s,j)=>s+(+j.value||0),0);
+  const totalCost = fin.reduce((s,j)=>s+jobCost(j),0);
+  const totalProfit = totalRev - totalCost;
+  const avgMargin = totalRev ? Math.round(totalProfit/totalRev*100) : 0;
+
+  // by type
+  const byType = {};
+  fin.forEach(j=>{
+    if(!byType[j.type]) byType[j.type]={rev:0,cost:0,count:0};
+    byType[j.type].rev  += +j.value||0;
+    byType[j.type].cost += jobCost(j);
+    byType[j.type].count++;
+  });
+  const typeRows = Object.entries(byType).sort((a,b)=>b[1].rev-a[1].rev);
+  const maxRev = Math.max(...typeRows.map(r=>r[1].rev),1);
+
+  const belowTarget = jobs.filter(j=>j.value&&(j.value-jobCost(j))/j.value*100 < cfg.target_margin);
+
+  const mc = document.getElementById('main-content');
+  mc.innerHTML = `
+    <div class="margin-cards">
+      <div class="m-card"><div class="m-card-val gold">$${totalRev.toLocaleString()}</div><div class="m-card-lbl">Total Revenue</div></div>
+      <div class="m-card"><div class="m-card-val red">$${totalCost.toLocaleString()}</div><div class="m-card-lbl">Total Costs</div></div>
+      <div class="m-card"><div class="m-card-val green">$${totalProfit.toLocaleString()}</div><div class="m-card-lbl">Gross Profit</div></div>
+      <div class="m-card"><div class="m-card-val ${avgMargin>=cfg.target_margin?'green':'red'}">${avgMargin}%</div><div class="m-card-lbl">Avg Margin</div></div>
+    </div>
+    <div class="chart-bar-wrap">
+      <div class="chart-title">Revenue by Job Type</div>
+      ${typeRows.map(([type,data])=>{
+        const margin = data.rev ? Math.round((data.rev-data.cost)/data.rev*100) : 0;
+        const color = margin>=cfg.target_margin?'#1a6b3a':margin>=15?'#b45309':'#c53030';
+        return `<div class="bar-row">
+          <div class="bar-lbl">${type}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round(data.rev/maxRev*100)}%;background:${color}">
+            ${margin}%
+          </div></div>
+          <div class="bar-amt">$${data.rev.toLocaleString()}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    ${belowTarget.length ? `
+    <div class="chart-bar-wrap">
+      <div class="chart-title" style="color:var(--red)">⚠ Jobs Below ${cfg.target_margin}% Target Margin</div>
+      ${belowTarget.map(j=>{
+        const cost=jobCost(j);
+        const margin=j.value?Math.round((j.value-cost)/j.value*100):0;
+        return `<div class="below-margin-row">
+          <div><strong>${esc(j.name)}</strong> — ${j.type}</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span>$${(+j.value||0).toLocaleString()} quoted</span>
+            <span class="margin-chip margin-bad">${margin}% margin</span>
+            <button class="btn btn-ghost btn-xs" onclick="openDetail('${j.id}')">View</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>` : ''}`;
+}
+
+function jobCost(j) {
+  const matCost = (j.cost_items||[]).reduce((s,c)=>s+(+c.c||0),0);
+  const laborCost = (j.labor_hrs||0) * (cfg.labor_rate||65);
+  const overhead = (matCost + laborCost) * ((cfg.overhead_pct||15)/100);
+  return Math.round(matCost + laborCost + overhead);
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SETTINGS VIEW
+// ══════════════════════════════════════════════════════════════════════════════
+function renderSettings() {
+  document.getElementById('main-content').innerHTML = `
+    <div style="max-width:680px">
+      <div class="settings-section">
+        <div class="settings-title">Business Info</div>
+        <div class="setting-row">
+          <div class="setting-label">Business Name</div>
+          <input class="setting-input" style="width:240px;text-align:left" id="cfg-bname" value="${esc(cfg.business_name)}">
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">Location</div>
+          <input class="setting-input" style="width:200px;text-align:left" id="cfg-bloc" value="${esc(cfg.business_loc)}">
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">Phone</div>
+          <input class="setting-input" style="width:160px;text-align:left" id="cfg-bphone" value="${esc(cfg.business_phone)}">
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-title">Cost & Pricing</div>
+        <div class="setting-row">
+          <div class="setting-label">
+            <div>Labor Rate ($/hr)</div>
+            <div class="setting-sub">Used in margin calculations</div>
+          </div>
+          <input class="setting-input" type="number" id="cfg-labor" value="${cfg.labor_rate}">
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">
+            <div>Overhead %</div>
+            <div class="setting-sub">Applied on top of material + labor</div>
+          </div>
+          <input class="setting-input" type="number" id="cfg-overhead" value="${cfg.overhead_pct}">
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">
+            <div>Target Margin %</div>
+            <div class="setting-sub">Jobs below this flagged in Margins view</div>
+          </div>
+          <input class="setting-input" type="number" id="cfg-margin" value="${cfg.target_margin}">
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-title">Default Quote Terms</div>
+        <textarea class="fg" style="width:100%;border:1.5px solid var(--border);border-radius:6px;padding:9px 11px;outline:none;resize:vertical;min-height:80px;font-size:13px" id="cfg-terms">${esc(cfg.quote_terms)}</textarea>
+      </div>
+      <div class="settings-section">
+        <div class="settings-title">AI Photo Analysis</div>
+        <div class="setting-row">
+          <div class="setting-label">
+            <div>Anthropic API Key</div>
+            <div class="setting-sub">Used to analyze job photos and estimate materials</div>
+          </div>
+          <input class="setting-input" type="password" id="cfg-apikey" style="width:220px;text-align:left;font-family:monospace" placeholder="sk-ant-..." value="${esc(cfg.api_key||'')}">
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">Key is stored locally on this device only. Never sent anywhere except Anthropic's API.</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-gold" onclick="saveSettings()">Save Settings</button>
+        <button class="btn btn-red" onclick="resetDemoData()">↺ Reset to Demo Data</button>
+      </div>
+    </div>`;
+}
+
+function resetDemoData() {
+  if (!confirm('Reset all data to demo? This will clear any jobs you have added.')) return;
+  localStorage.removeItem('caitos_jobs');
+  localStorage.removeItem('caitos_cfg');
+  location.reload();
+}
+
+function saveSettings() {
+  cfg.business_name  = document.getElementById('cfg-bname').value;
+  cfg.business_loc   = document.getElementById('cfg-bloc').value;
+  cfg.business_phone = document.getElementById('cfg-bphone').value;
+  cfg.labor_rate     = +document.getElementById('cfg-labor').value||65;
+  cfg.overhead_pct   = +document.getElementById('cfg-overhead').value||15;
+  cfg.target_margin  = +document.getElementById('cfg-margin').value||30;
+  cfg.quote_terms    = document.getElementById('cfg-terms').value;
+  cfg.api_key        = document.getElementById('cfg-apikey').value.trim();
+  saveS(cfg);
+  toast('Settings saved ✓');
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// INTAKE FORM
+// ══════════════════════════════════════════════════════════════════════════════
+function openIntakeModal() {
+  intakePhotos=[];
+  ['i-name','i-phone','i-email','i-vehicle','i-desc'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('i-type').value='';
+  document.getElementById('i-material').value='standard';
+  document.getElementById('i-urgency').value='standard';
+  document.getElementById('i-source').value='';
+  document.getElementById('i-contact').value='Phone Call';
+  document.getElementById('photo-strip').innerHTML='';
+  document.getElementById('est-display').innerHTML='';
+  om('m-intake');
+}
+
+function handlePhotos(e) {
+  const files = Array.from(e.target.files);
+  files.forEach(f=>{
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      intakePhotos.push(ev.target.result);
+      const strip=document.getElementById('photo-strip');
+      const img=document.createElement('img');
+      img.src=ev.target.result; img.className='photo-thumb';
+      strip.appendChild(img);
+      document.getElementById('analyze-btn-wrap').style.display='block';
+      document.getElementById('analyze-result').style.display='none';
+    };
+    reader.readAsDataURL(f);
+  });
+}
+
+async function analyzePhotos() {
+  if (!intakePhotos.length) { toast('Upload a photo first'); return; }
+  const apiKey = cfg.api_key;
+  if (!apiKey) { toast('Add your API key in Settings first'); return; }
+
+  const btn = document.getElementById('analyze-btn');
+  const result = document.getElementById('analyze-result');
+  btn.disabled = true;
+  btn.textContent = '⏳ Analyzing…';
+  result.style.display = 'none';
+
+  const jobType = document.getElementById('i-type').value;
+
+  try {
+    const res = await fetch('/api/analyze-photo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image: intakePhotos[0], jobType, apiKey })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    result.style.display = 'block';
+    result.innerHTML = '<strong style="color:var(--navy);display:block;margin-bottom:8px">📊 Materials Estimate</strong>' +
+      esc(data.result).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  } catch(e) {
+    result.style.display = 'block';
+    result.style.background = '#fef2f2';
+    result.style.borderColor = '#fca5a5';
+    result.textContent = 'Error: ' + e.message;
+  }
+
+  btn.disabled = false;
+  btn.textContent = '🔍 Estimate Materials from Photo';
+}
+
+function updateEstimate() {
+  const type = document.getElementById('i-type').value;
+  const mat  = document.getElementById('i-material').value;
+  const rush = document.getElementById('i-urgency').value==='rush';
+  if (!type || !PRICING[type]) { document.getElementById('est-display').innerHTML=''; return; }
+  const p=PRICING[type];
+  const up=1+(MAT_UP[mat]||0)+(rush?.25:0);
+  const lo=Math.round(p.lo*up), hi=Math.round(p.hi*up);
+  const mid=Math.round((lo+hi)/2);
+  document.getElementById('est-display').innerHTML=`
+    <div class="est-range">
+      Estimate range: <strong>$${lo.toLocaleString()} – $${hi.toLocaleString()}</strong> ${p.unit}
+      &nbsp;·&nbsp; Suggested quote: <strong style="color:var(--gold-d)">$${mid.toLocaleString()}</strong>
+      ${rush?'<span class="badge warn" style="margin-left:6px">Rush +25%</span>':''}
+    </div>`;
+}
+
+function submitIntake(buildQuote=false) {
+  const name=document.getElementById('i-name').value.trim();
+  const type=document.getElementById('i-type').value;
+  if (!name){alert('Customer name required.');return;}
+  if (!type){alert('Select a job type.');return;}
+  const j={
+    id:uid(),name,
+    phone:document.getElementById('i-phone').value.trim(),
+    email:document.getElementById('i-email').value.trim(),
+    contact:document.getElementById('i-contact').value,
+    source:document.getElementById('i-source').value,
+    type,
+    material:document.getElementById('i-material').value,
+    urgency:document.getElementById('i-urgency').value,
+    vehicle:document.getElementById('i-vehicle').value.trim(),
+    desc:document.getElementById('i-desc').value.trim(),
+    photos:intakePhotos.slice(0,4),
+    stage:'New Inquiry',prod_stage:'Intake',
+    value:0,cost_items:[],labor_hrs:0,
+    tasks:mkTasks(type,0),
+    stage_history:[{stage:'New Inquiry',date:new Date().toISOString().split('T')[0]}],
+    comms:[],notes:'',
+    created:new Date().toISOString().split('T')[0],
+    follow_up:null,deposit:0,paid:0,
+  };
+  jobs.push(j);
+  saveJ(jobs);
+  cm('m-intake');
+  if (buildQuote) {
+    // Pre-fill quote with estimate from pricing engine
+    const p=PRICING[type];
+    const up=1+(MAT_UP[j.material]||0)+(j.urgency==='rush'?.25:0);
+    setTimeout(()=>{
+      openQuoteModal(j);
+      if (p) {
+        const mid=Math.round((p.lo+p.hi)/2*up);
+        quoteLines=[{d:'Materials',qty:1,unit:Math.round(mid*.35)},{d:'Labor',qty:1,unit:Math.round(mid*.65)}];
+        renderLines();
+      }
+    },150);
+  } else {
+    renderMain();
+    toast('Job added to pipeline ✓');
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// QUOTE BUILDER
+// ══════════════════════════════════════════════════════════════════════════════
+function openQuoteModal(jobRef) {
+  quoteJobRef=jobRef||null;
+  quoteLines=[{d:'Materials',qty:1,unit:0},{d:'Labor',qty:1,unit:0}];
+  document.getElementById('q-name').value=jobRef?.name||'';
+  document.getElementById('q-type').value=jobRef?.type||'';
+  document.getElementById('q-vehicle').value=jobRef?.vehicle||'';
+  document.getElementById('q-date').value=new Date().toISOString().split('T')[0];
+  document.getElementById('q-notes').value=cfg.quote_terms||'';
+  renderLines();
+  om('m-quote');
+}
+
+function renderLines() {
+  document.getElementById('q-lines').innerHTML=quoteLines.map((l,i)=>`
+    <div class="qline">
+      <input value="${esc(l.d)}" oninput="quoteLines[${i}].d=this.value" placeholder="Description">
+      <input type="number" value="${l.qty}" min="1" oninput="quoteLines[${i}].qty=+this.value;calcQ()">
+      <input type="number" value="${l.unit||''}" min="0" step="0.01" oninput="quoteLines[${i}].unit=+this.value;calcQ()" placeholder="0.00">
+      <button class="rm-line" onclick="rmLine(${i})">✕</button>
+    </div>`).join('');
+  calcQ();
+}
+
+function addLine() { quoteLines.push({d:'',qty:1,unit:0}); renderLines(); }
+function rmLine(i) { quoteLines.splice(i,1); renderLines(); }
+function calcQ() {
+  const t=quoteLines.reduce((s,l)=>s+(l.qty||1)*(l.unit||0),0);
+  document.getElementById('q-total-display').textContent='$'+fmt(t);
+  return t;
+}
+
+function saveQuote() {
+  const name=document.getElementById('q-name').value.trim();
+  if(!name){alert('Customer name required.');return;}
+  const total=calcQ();
+  if (quoteJobRef) {
+    const j=jobs.find(x=>x.id===quoteJobRef.id);
+    if(j){ j.value=total; j.stage='Quoted'; j.stage_history=j.stage_history||[]; j.stage_history.push({stage:'Quoted',date:new Date().toISOString().split('T')[0]}); j.follow_up=daysFromNow(5); }
+  } else {
+    jobs.push({id:uid(),name,type:document.getElementById('q-type').value,vehicle:document.getElementById('q-vehicle').value,
+      stage:'Quoted',prod_stage:'Intake',value:total,cost_items:[],labor_hrs:0,tasks:[],
+      stage_history:[{stage:'Quoted',date:new Date().toISOString().split('T')[0]}],comms:[],notes:'',
+      created:new Date().toISOString().split('T')[0],follow_up:daysFromNow(5),deposit:0,paid:0,
+      material:'standard',urgency:'standard',photos:[],source:'',email:'',phone:'',contact:'',desc:document.getElementById('q-notes').value});
+  }
+  saveJ(jobs);
+  cm('m-quote'); cm('m-detail');
+  renderMain();
+  toast('Quote saved ✓');
+}
+
+function printQuote() {
+  const name=document.getElementById('q-name').value||'Customer';
+  const type=document.getElementById('q-type').value;
+  const vehicle=document.getElementById('q-vehicle').value;
+  const date=document.getElementById('q-date').value;
+  const notes=document.getElementById('q-notes').value;
+  const total=calcQ();
+  const rows=quoteLines.map(l=>`<tr><td>${esc(l.d)}</td><td>${l.qty}</td><td>$${fmt(l.unit||0)}</td><td>$${fmt((l.qty||1)*(l.unit||0))}</td></tr>`).join('');
+  document.getElementById('print-area').innerHTML=`
+    <div class="ph">
+      <div class="ph-logo"><h1>${esc(cfg.business_name)}</h1><p>${esc(cfg.business_loc)}${cfg.business_phone?' · '+esc(cfg.business_phone):''}</p></div>
+      <div class="ph-meta"><strong>ESTIMATE</strong>${date}</div>
+    </div>
+    <div class="pc"><strong>Customer:</strong> ${esc(name)}<br>${vehicle?`<strong>Vehicle/Boat:</strong> ${esc(vehicle)}<br>`:''} ${type?`<strong>Service:</strong> ${esc(type)}`:''}</div>
+    <table><thead><tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="ptotal"><div class="ptotal-box"><div class="lbl">Estimated Total</div><div class="val">$${fmt(total)}</div></div></div>
+    ${notes?`<div class="pnotes"><strong>Notes / Terms:</strong><br>${esc(notes)}</div>`:''}
+    <div class="psig"><div class="psig-line">Customer Signature</div><div class="psig-line">Date</div><div class="psig-line">Deposit Paid</div></div>`;
+  window.print();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// JOB DETAIL
+// ══════════════════════════════════════════════════════════════════════════════
+function openDetail(id) {
+  const j=jobs.find(x=>x.id===id);
+  if (!j) return;
+  activeId=id;
+  document.getElementById('d-title').textContent=`${j.name} — ${j.type||'Job'}`;
+  const cost=jobCost(j);
+  const margin=j.value?Math.round((j.value-cost)/j.value*100):null;
+  const mc=margin!==null?`<span class="margin-chip ${margin>=cfg.target_margin?'margin-good':margin>=15?'margin-warn':'margin-bad'}">${margin}% margin</span>`:'';
+  const histHtml=(j.stage_history||[]).slice(-5).reverse().map(h=>`<div class="history-item"><span>${h.stage}</span><span>${h.date}</span></div>`).join('');
+  const photoHtml=j.photos?.length?`<div class="photo-strip">${j.photos.map(p=>`<img src="${p}" class="photo-thumb">`).join('')}</div>`:'';
+  const taskHtml=(j.tasks||[]).map((t,i)=>`
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0;cursor:pointer">
+      <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${id}',${i},this.checked)">
+      <span style="${t.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(t.text)}</span>
+    </label>`).join('');
+  const costHtml=(j.cost_items||[]).map((c,i)=>`
+    <div class="cost-line">
+      <input value="${esc(c.d)}" oninput="updateCostItem('${id}',${i},'d',this.value)" placeholder="Material/item" style="border:1.5px solid var(--border);border-radius:5px;padding:5px 8px">
+      <input type="number" value="${c.c||''}" oninput="updateCostItem('${id}',${i},'c',+this.value)" placeholder="$0" style="border:1.5px solid var(--border);border-radius:5px;padding:5px 8px">
+      <button class="rm-line" onclick="removeCostItem('${id}',${i})">✕</button>
+    </div>`).join('');
+
+  document.getElementById('d-body').innerHTML=`
+    <div class="info-box">
+      <div class="drow"><div class="dlbl">Customer</div><div class="dval"><strong>${esc(j.name)}</strong></div></div>
+      ${j.phone?`<div class="drow"><div class="dlbl">Phone</div><div class="dval"><a href="tel:${esc(j.phone)}">${esc(j.phone)}</a></div></div>`:''}
+      ${j.email?`<div class="drow"><div class="dlbl">Email</div><div class="dval"><a href="mailto:${esc(j.email)}">${esc(j.email)}</a></div></div>`:''}
+      ${j.contact?`<div class="drow"><div class="dlbl">Best Contact</div><div class="dval">${esc(j.contact)}</div></div>`:''}
+      ${j.source?`<div class="drow"><div class="dlbl">Source</div><div class="dval">${esc(j.source)}</div></div>`:''}
+    </div>
+    <div class="info-box">
+      <div class="drow"><div class="dlbl">Job Type</div><div class="dval" style="font-weight:700;color:${TYPE_COLOR[j.type]||'#333'}">${esc(j.type)||'—'}</div></div>
+      ${j.vehicle?`<div class="drow"><div class="dlbl">Vehicle/Boat</div><div class="dval">${esc(j.vehicle)}</div></div>`:''}
+      ${j.material?`<div class="drow"><div class="dlbl">Material</div><div class="dval">${esc(j.material)}</div></div>`:''}
+      ${j.desc?`<div class="drow"><div class="dlbl">Work Scope</div><div class="dval">${esc(j.desc)}</div></div>`:''}
+      ${photoHtml}
+    </div>
+    <div class="info-box">
+      <div class="drow"><div class="dlbl">Quoted Value</div><div class="dval" style="font-size:18px;font-weight:800;color:var(--navy)">${j.value?'$'+Number(j.value).toLocaleString():'Not yet quoted'}</div></div>
+      ${j.deposit?`<div class="drow"><div class="dlbl">Deposit</div><div class="dval">$${Number(j.deposit).toLocaleString()}</div></div>`:''}
+      <div class="drow"><div class="dlbl">Est. Cost</div><div class="dval">$${cost.toLocaleString()} ${mc}</div></div>
+      <div class="drow"><div class="dlbl">Labor Est.</div>
+        <div class="dval" style="display:flex;align-items:center;gap:6px">
+          <input type="number" value="${j.labor_hrs||0}" min="0" style="width:60px;border:1.5px solid var(--border);border-radius:5px;padding:4px 7px;font-size:13px" oninput="setLaborHrs('${id}',+this.value)"> hrs
+        </div>
+      </div>
+    </div>
+    <div style="margin-bottom:14px">
+      <div class="sec" style="margin-top:0">Materials / Costs</div>
+      <div id="cost-items-${id}">${costHtml}</div>
+      <button class="add-line" onclick="addCostItem('${id}')">+ Add Cost Item</button>
+    </div>
+    ${j.tasks?.length?`<div style="margin-bottom:14px">
+      <div class="sec">Production Checklist</div>
+      <div>${taskHtml}</div>
+    </div>`:''}
+    <div style="margin-bottom:14px">
+      <div class="sec">Internal Notes</div>
+      <textarea style="width:100%;border:1.5px solid var(--border);border-radius:6px;padding:9px 11px;outline:none;resize:vertical;min-height:60px;font-size:13px"
+        oninput="setNotes('${id}',this.value)">${esc(j.notes||'')}</textarea>
+    </div>
+    <div style="margin-bottom:14px">
+      <div class="sec">Pipeline Stage</div>
+      <div class="stage-row">
+        ${PIPE_STAGES.map(s=>`<button class="sbtn${j.stage===s?' active':''}" onclick="moveStage('${id}','${s}')">${s}</button>`).join('')}
+      </div>
+    </div>
+    ${histHtml?`<div><div class="sec">Stage History</div>${histHtml}</div>`:''}`;
+
+  document.getElementById('d-delete').onclick=()=>deleteJob(id);
+  om('m-detail');
+}
+
+function toggleTask(id,i,val) {
+  const j=jobs.find(x=>x.id===id); if(!j) return;
+  j.tasks[i].done=val; saveJ(jobs);
+}
+function updateCostItem(id,i,key,val) {
+  const j=jobs.find(x=>x.id===id); if(!j) return;
+  j.cost_items[i][key]=val; saveJ(jobs);
+}
+function removeCostItem(id,i) {
+  const j=jobs.find(x=>x.id===id); if(!j) return;
+  j.cost_items.splice(i,1); saveJ(jobs); openDetail(id);
+}
+function addCostItem(id) {
+  const j=jobs.find(x=>x.id===id); if(!j) return;
+  j.cost_items.push({d:'',c:0}); saveJ(jobs); openDetail(id);
+}
+function setLaborHrs(id,hrs) {
+  const j=jobs.find(x=>x.id===id); if(!j) return;
+  j.labor_hrs=hrs; saveJ(jobs);
+}
+function setNotes(id,notes) {
+  const j=jobs.find(x=>x.id===id); if(!j) return;
+  j.notes=notes; saveJ(jobs);
+}
+function moveStage(id,stage) {
+  const j=jobs.find(x=>x.id===id); if(!j) return;
+  j.stage=stage;
+  j.stage_history=j.stage_history||[];
+  j.stage_history.push({stage,date:new Date().toISOString().split('T')[0]});
+  saveJ(jobs); openDetail(id); renderMain(); toast(`Moved to ${stage}`);
+}
+function deleteJob(id) {
+  if(!confirm('Delete this job permanently?')) return;
+  jobs=jobs.filter(x=>x.id!==id); saveJ(jobs);
+  cm('m-detail'); renderMain(); toast('Job deleted');
+}
+function quoteFromDetail() {
+  const j=jobs.find(x=>x.id===activeId);
+  cm('m-detail');
+  setTimeout(()=>openQuoteModal(j),150);
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// COMMUNICATIONS
+// ══════════════════════════════════════════════════════════════════════════════
+const TEMPLATES = [
+  {key:'Quote Sent',  title:'Quote Sent',  body:(j)=>`Hi ${j.name.split(' ')[0]}, I've put together an estimate for your ${j.type||'job'}${j.value?' — $'+Number(j.value).toLocaleString():''}.  Let me know if you'd like to move forward or have any questions. — Doug, Caito's`},
+  {key:'Job Scheduled',title:'Job Scheduled', body:(j)=>`Hi ${j.name.split(' ')[0]}, your ${j.type||'job'} is scheduled — we'll have it ready in approximately 1–2 weeks. We'll keep you posted. — Doug, Caito's`},
+  {key:'In Production', title:'In Production', body:(j)=>`Hi ${j.name.split(' ')[0]}, just wanted to let you know we've started work on your ${j.type||'job'}. Everything is coming along great. — Doug, Caito's`},
+  {key:'Ready for Pickup',title:'Ready for Pickup!',body:(j)=>`Hi ${j.name.split(' ')[0]}, great news — your ${j.type||'job'} is finished and ready for pickup! Give us a call to arrange a time. — Doug, Caito's`},
+  {key:'Follow-up Quote',title:'Follow-up on Quote',body:(j)=>`Hi ${j.name.split(' ')[0]}, just following up on the estimate I sent for your ${j.type||'job'}. Happy to answer any questions. — Doug, Caito's`},
+  {key:'Review Request', title:'Review Request',  body:(j)=>`Hi ${j.name.split(' ')[0]}, thanks for choosing Caito's! If you were happy with the work, we'd really appreciate a Google review — it helps a lot. — Doug, Caito's`},
+  {key:'Referral Ask',  title:'Referral Ask',  body:(j)=>`Hi ${j.name.split(' ')[0]}, glad you're happy with the results! If you know anyone who needs upholstery work, we'd love the referral. — Doug, Caito's`},
+];
+
+function openCommsModal() {
+  const j=jobs.find(x=>x.id===activeId); if(!j) return;
+  document.getElementById('c-title').textContent=`Messages — ${j.name}`;
+  const logHtml=(j.comms||[]).slice().reverse().map(c=>`<div class="comm-log-item"><span class="comm-log-date">${c.date}</span><span style="color:var(--muted);width:60px;flex-shrink:0">${c.method}</span><span class="comm-log-msg">${esc(c.type)}: ${esc(c.note||'')}</span></div>`).join('');
+  document.getElementById('c-body').innerHTML=`
+    <div style="margin-bottom:14px">
+      ${TEMPLATES.map(t=>`
+        <div class="tmpl-card" onclick="copyTemplate('${j.id}','${t.key}')">
+          <div class="tmpl-title">${t.title}</div>
+          <div class="tmpl-body">${esc(t.body(j).substring(0,120))}…</div>
+        </div>`).join('')}
+    </div>
+    ${logHtml?`<div><div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">Message History</div>${logHtml}</div>`:''}`;
+  om('m-comms');
+}
+
+function copyTemplate(jobId,key) {
+  const j=jobs.find(x=>x.id===jobId); if(!j) return;
+  const tmpl=TEMPLATES.find(t=>t.key===key); if(!tmpl) return;
+  const text=tmpl.body(j);
+  navigator.clipboard?.writeText(text).then(()=>toast('Copied to clipboard ✓')).catch(()=>{
+    prompt('Copy this message:',text);
+  });
+  j.comms=j.comms||[];
+  j.comms.push({date:new Date().toISOString().split('T')[0],method:'Text/Email',type:key,note:'Template sent'});
+  const today=new Date().toISOString().split('T')[0];
+  j.follow_up=key==='Quote Sent'?daysFromNow(5):null;
+  saveJ(jobs);
+  updateStats();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════════════════════════════════════
+function toggleNewMenu() {
+  const m = document.getElementById('new-menu');
+  m.style.display = m.style.display === 'none' ? 'block' : 'none';
+}
+document.addEventListener('click', e => {
+  if (!document.getElementById('new-btn-wrap')?.contains(e.target))
+    document.getElementById('new-menu').style.display = 'none';
+});
+
+function om(id){ document.getElementById(id).classList.add('open'); }
+function cm(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.overlay').forEach(el=>el.addEventListener('click',e=>{ if(e.target===el) el.classList.remove('open'); }));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.overlay.open').forEach(el=>el.classList.remove('open')); });
+
+let _tt;
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(_tt); _tt=setTimeout(()=>el.classList.remove('show'),2400); }
+function esc(s){ if(!s)return''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(n){ return Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+function daysSince(d){ if(!d)return 0; return Math.floor((Date.now()-new Date(d))/86400000); }
+function daysFromNow(n){ const d=new Date(); d.setDate(d.getDate()+n); return d.toISOString().split('T')[0]; }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+renderMain();
+</script>
+</body>
+</html>
