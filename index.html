@@ -352,6 +352,36 @@ main{max-width:1700px;margin:0 auto;padding:20px 24px 80px}
 }
 #toast.show{transform:translateX(-50%) translateY(0)}
 
+/* ── UTILITY HEADER BUTTONS ── */
+.btn-util{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);
+  font-size:17px;display:grid;place-items:center;
+  transition:.18s;border:1.5px solid rgba(255,255,255,.15);flex-shrink:0;
+}
+.btn-util:hover{background:rgba(255,255,255,.2);color:#fff;}
+.util-divider{width:1px;height:24px;background:rgba(255,255,255,.2);flex-shrink:0}
+
+/* ── HISTORY VIEW ── */
+.hist-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.hist-search{flex:1;min-width:200px;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:9px 12px;outline:none;font-size:13px;transition:.15s}
+.hist-search:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(26,75,124,.1)}
+.hist-select{border:1.5px solid var(--border);border-radius:var(--r-sm);padding:9px 10px;outline:none;font-size:13px;background:#fff;cursor:pointer;transition:.15s}
+.hist-select:focus{border-color:var(--navy)}
+.hist-table-wrap{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);overflow:auto}
+.hist-table{width:100%;border-collapse:collapse;font-size:13px}
+.hist-table th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-family:var(--font-head);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.hist-table tr:nth-child(even){background:var(--bg2)}
+.hist-table tr:hover td{background:#eef3fb;cursor:pointer}
+.hist-table td{padding:9px 14px;border-bottom:1px solid var(--border-l);vertical-align:middle}
+.hist-val{font-family:var(--font-head);font-weight:800;color:var(--navy-d)}
+.hist-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.3px}
+.hist-summary{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.hist-summ-box{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:12px 18px;flex:1;min-width:110px}
+.hist-summ-val{font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--navy);line-height:1}
+.hist-summ-val.gold{color:var(--gold-d)}
+.hist-summ-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:3px;font-weight:600}
+
 /* ── RESPONSIVE ── */
 @media(max-width:640px){
   .grid2{grid-template-columns:1fr}
@@ -389,6 +419,9 @@ main{max-width:1700px;margin:0 auto;padding:20px 24px 80px}
           </button>
         </div>
       </div>
+      <div class="util-divider"></div>
+      <button class="btn-util" onclick="switchTab('comms',null)" title="Communications">💬</button>
+      <button class="btn-util" onclick="switchTab('settings',null)" title="Settings">⚙️</button>
     </div>
   </div>
 </header>
@@ -399,8 +432,7 @@ main{max-width:1700px;margin:0 auto;padding:20px 24px 80px}
     <button class="tab" onclick="switchTab('quotes',this)">② Quotes &amp; Intake</button>
     <button class="tab" onclick="switchTab('production',this)">③ Production</button>
     <button class="tab" onclick="switchTab('margins',this)">④ Margins</button>
-    <button class="tab" onclick="switchTab('comms',this)">⑤ Communications</button>
-    <button class="tab" onclick="switchTab('settings',this)">Settings</button>
+    <button class="tab" onclick="switchTab('history',this)">⑤ Job History</button>
   </div>
 </div>
 
@@ -654,8 +686,57 @@ if (!jobs.length) {
        {stage:'New Inquiry',date:ago(30)},{stage:'Quoted',date:ago(28)},{stage:'Scheduled',date:ago(22)},{stage:'In Progress',date:ago(15)},{stage:'Ready for Pickup',date:ago(20)},{stage:'Paid',date:ago(18)}
      ],comms:[{date:ago(20),method:'Text',type:'Ready for Pickup',note:'Pickup confirmed'},{date:ago(19),method:'Text',type:'Review Request',note:'Sent review link'}],
      notes:'Great customer — happy with results. Asked about boat covers for next spring.',created:ago(30),follow_up:null,deposit:1800,paid:3600},
+    ...generateHistoryData(),
   ];
   saveJ(jobs);
+}
+
+function generateHistoryData() {
+  let _s=98765;
+  const rng=()=>{_s=(_s*1664525+1013904223)&0xffffffff;return(_s>>>0)/4294967296};
+  const pick=(a)=>a[Math.floor(rng()*a.length)];
+  const ri=(a,b)=>Math.floor(rng()*(b-a+1))+a;
+  const names=['Anderson','Williams','Brown','Taylor','Wilson','Moore','Jackson','Martin','Lee','Thompson',
+    'Garcia','Martinez','Robinson','Clark','Lewis','Walker','Hall','Allen','Young','Hernandez',
+    'King','Wright','Scott','Torres','Nguyen','Hill','Flores','Green','Adams','Nelson',
+    'Baker','Carter','Mitchell','Perez','Roberts','Turner','Phillips','Campbell','Parker','Evans',
+    'Edwards','Collins','Stewart','Morris','Morgan','Cooper','Peterson','Reed','Bailey','Rivera',
+    'Cox','Howard','Ward','Long','Kimball','Barros','Lopes','Gomes','Ferreira','Coelho'];
+  const types=['Boat Seats','Convertible Top','Boat Cover','Motorcycle Seat','Furniture','Auto Seats','Boat Top'];
+  const vehicles=['2018 24ft Grady White','2020 Sea Ray 220','2019 Boston Whaler 23','2022 Malibu Wakesetter',
+    '2017 BMW 3-Series','2019 Ford Mustang','2015 Mercedes SLK','2021 Chevrolet Camaro',
+    '2020 Harley-Davidson Road King','2019 Indian Scout','2018 Kawasaki Vulcan',
+    '2016 Jeep Wrangler','2018 Chevy Silverado','2021 Ford F-150','2019 Toyota Tacoma',
+    'Restaurant booths (6)','Office chairs (12)','Bar stools (8)',
+    '2018 28ft Chaparral','2020 Regal 26 Express','2017 Pursuit 265 DC',
+    '2015 Corvette Stingray','2022 BMW M4 Convertible','2019 Porsche Boxster',
+    '21ft Fountain Center Console','2018 Sea Hunt 235','2020 Pursuit S 248'];
+  const matMap={'Boat Seats':'marine vinyl','Convertible Top':'convertible canvas','Boat Cover':'Sunbrella canvas',
+    'Motorcycle Seat':'leather','Furniture':'commercial vinyl','Auto Seats':'automotive vinyl','Boat Top':'Sunbrella canvas'};
+  const srcList=['Referral','Google Search','Drive By','Repeat Customer','Facebook','Walk In','Instagram'];
+  const valMap={'Boat Seats':[650,2400],'Convertible Top':[800,1900],'Boat Cover':[500,2800],
+    'Motorcycle Seat':[150,480],'Furniture':[600,4500],'Auto Seats':[350,1800],'Boat Top':[600,2600]};
+  const descMap={'Boat Seats':'Full seat set recover','Convertible Top':'Convertible top replacement','Boat Cover':'Custom boat cover fabrication',
+    'Motorcycle Seat':'Driver & passenger seat recover','Furniture':'Upholstery reupholster & foam replacement','Auto Seats':'Interior seat recover','Boat Top':'Bimini/hard top replacement'};
+  const base=new Date('2026-04-10');
+  const dateAgo=(n)=>{const d=new Date(base);d.setDate(d.getDate()-n);return d.toISOString().split('T')[0]};
+  return names.slice(0,60).map((name,i)=>{
+    const type=types[i%types.length];
+    const [lo,hi]=valMap[type];
+    const value=Math.round((lo+rng()*(hi-lo))/25)*25;
+    const daysAgo=ri(14,365);
+    const paid=dateAgo(daysAgo);
+    const created=dateAgo(daysAgo+ri(5,18));
+    return {
+      id:`hist_${i}`,name,phone:'',email:'',contact:'',source:pick(srcList),
+      type,material:matMap[type],urgency:'standard',vehicle:pick(vehicles),
+      desc:descMap[type],photos:[],stage:'Paid',prod_stage:'Complete',
+      value,cost_items:[],labor_hrs:Math.round(value/65*0.35),tasks:[],
+      stage_history:[{stage:'New Inquiry',date:created},{stage:'Paid',date:paid}],
+      comms:[],notes:'',created,follow_up:null,
+      deposit:Math.round(value*0.5/25)*25,paid:value
+    };
+  });
 }
 
 function mkTasks(type, doneCount) {
@@ -683,6 +764,7 @@ function renderMain() {
   else if (currentTab === 'margins')    renderMargins();
   else if (currentTab === 'comms')      renderCommsTab();
   else if (currentTab === 'settings')   renderSettings();
+  else if (currentTab === 'history')    renderHistory();
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -1006,6 +1088,110 @@ function renderCommsTab() {
         </div>
       </div>
     </div>`;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// JOB HISTORY VIEW
+// ══════════════════════════════════════════════════════════════════════════════
+function historyJobs() {
+  return jobs.filter(j => j.stage === 'Paid' || j.stage === 'Archived');
+}
+
+function renderHistory() {
+  const hj = historyJobs();
+  const allTypes = [...new Set(hj.map(j=>j.type).filter(Boolean))].sort();
+  const allYears = [...new Set(hj.map(j=>(j.stage_history?.find(s=>s.stage==='Paid')?.date||j.created||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  document.getElementById('main-content').innerHTML = `
+    <div id="hist-root">
+      <div class="hist-toolbar">
+        <input class="hist-search" id="h-search" placeholder="🔍  Search customer, vehicle, type, material…" oninput="filterHistory()">
+        <select class="hist-select" id="h-type" onchange="filterHistory()">
+          <option value="">All Types</option>
+          ${allTypes.map(t=>`<option>${t}</option>`).join('')}
+        </select>
+        <select class="hist-select" id="h-year" onchange="filterHistory()">
+          <option value="">All Time</option>
+          ${allYears.map(y=>`<option>${y}</option>`).join('')}
+        </select>
+        <select class="hist-select" id="h-sort" onchange="filterHistory()">
+          <option value="date-desc">Newest First</option>
+          <option value="date-asc">Oldest First</option>
+          <option value="val-desc">Highest Value</option>
+          <option value="val-asc">Lowest Value</option>
+        </select>
+      </div>
+      <div id="hist-summaries"></div>
+      <div class="hist-table-wrap">
+        <table class="hist-table">
+          <thead><tr>
+            <th>Completed</th>
+            <th>Customer</th>
+            <th>Type</th>
+            <th>Vehicle / Item</th>
+            <th>Material</th>
+            <th>Value</th>
+            <th>Source</th>
+          </tr></thead>
+          <tbody id="hist-tbody"></tbody>
+        </table>
+      </div>
+      <div id="hist-footer" style="padding:10px 0;font-size:12px;color:var(--muted);text-align:center"></div>
+    </div>`;
+  filterHistory();
+}
+
+function filterHistory() {
+  const search = (document.getElementById('h-search')?.value||'').toLowerCase();
+  const type   = document.getElementById('h-type')?.value||'';
+  const year   = document.getElementById('h-year')?.value||'';
+  const sort   = document.getElementById('h-sort')?.value||'date-desc';
+
+  let hj = historyJobs();
+  if (search) hj = hj.filter(j =>
+    (j.name||'').toLowerCase().includes(search) ||
+    (j.vehicle||'').toLowerCase().includes(search) ||
+    (j.type||'').toLowerCase().includes(search) ||
+    (j.material||'').toLowerCase().includes(search) ||
+    (j.source||'').toLowerCase().includes(search)
+  );
+  if (type) hj = hj.filter(j => j.type === type);
+  if (year) hj = hj.filter(j => {
+    const d = j.stage_history?.find(s=>s.stage==='Paid')?.date || j.created || '';
+    return d.startsWith(year);
+  });
+  if (sort==='date-desc') hj.sort((a,b)=>(b.stage_history?.find(s=>s.stage==='Paid')?.date||b.created||'').localeCompare(a.stage_history?.find(s=>s.stage==='Paid')?.date||a.created||''));
+  if (sort==='date-asc')  hj.sort((a,b)=>(a.stage_history?.find(s=>s.stage==='Paid')?.date||a.created||'').localeCompare(b.stage_history?.find(s=>s.stage==='Paid')?.date||b.created||''));
+  if (sort==='val-desc')  hj.sort((a,b)=>(+b.value||0)-(+a.value||0));
+  if (sort==='val-asc')   hj.sort((a,b)=>(+a.value||0)-(+b.value||0));
+
+  const total = hj.reduce((s,j)=>s+(+j.value||0),0);
+  const avg   = hj.length ? Math.round(total/hj.length) : 0;
+  const typeCount = {};
+  hj.forEach(j=>{ typeCount[j.type||'Other']=(typeCount[j.type||'Other']||0)+1; });
+  const topType = Object.entries(typeCount).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
+
+  document.getElementById('hist-summaries').innerHTML = `<div class="hist-summary">
+    <div class="hist-summ-box"><div class="hist-summ-val">${hj.length}</div><div class="hist-summ-lbl">Jobs Shown</div></div>
+    <div class="hist-summ-box"><div class="hist-summ-val gold">$${total.toLocaleString()}</div><div class="hist-summ-lbl">Total Revenue</div></div>
+    <div class="hist-summ-box"><div class="hist-summ-val">$${avg.toLocaleString()}</div><div class="hist-summ-lbl">Avg Job Value</div></div>
+    <div class="hist-summ-box"><div class="hist-summ-val" style="font-size:15px;line-height:1.3">${topType}</div><div class="hist-summ-lbl">Top Job Type</div></div>
+  </div>`;
+
+  document.getElementById('hist-tbody').innerHTML = hj.length ? hj.map(j=>{
+    const paidDate = j.stage_history?.find(s=>s.stage==='Paid')?.date || j.created || '';
+    const col = TYPE_COLOR[j.type]||'#555';
+    return `<tr onclick="openDetail('${j.id}')">
+      <td style="color:var(--muted);white-space:nowrap;font-size:12px">${paidDate}</td>
+      <td><strong>${esc(j.name)}</strong></td>
+      <td><span class="hist-badge" style="background:${col}22;color:${col}">${esc(j.type||'—')}</span></td>
+      <td style="color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">${esc(j.vehicle||'—')}</td>
+      <td style="color:var(--muted);font-size:12px">${esc(j.material||'—')}</td>
+      <td class="hist-val">$${Number(j.value||0).toLocaleString()}</td>
+      <td style="color:var(--muted);font-size:12px">${esc(j.source||'—')}</td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--muted)">No completed jobs match your search.</td></tr>`;
+
+  document.getElementById('hist-footer').textContent = `Showing ${hj.length} of ${historyJobs().length} completed jobs`;
 }
 
 function pickJobForTemplate(templateKey) {
